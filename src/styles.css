@@ -3123,3 +3123,415 @@ body,
     z-index: 1000 !important;
 }
 
+/* Editable Payment & Subscription Fields */
+
+.subscription-item select,
+.subscription-item input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--input-bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.subscription-item select:focus,
+.subscription-item input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
+
+.subscription-item select {
+  cursor: pointer;
+}
+
+.subscription-item input[type="date"] {
+  cursor: pointer;
+}
+
+.subscription-item {
+  min-width: 0;
+}
+
+/* Fixed and clickable Contact Us details */
+
+.contact-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px 20px 20px;
+}
+
+.contact-action-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 17px 15px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.contact-action-card span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.contact-action-card strong {
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.contact-action-card:hover {
+  border-color: var(--blue);
+  background: var(--panel-hover);
+}
+
+@media (max-width: 650px) {
+  .contact-action-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   SIDEBAR DARK MODE FIX
+========================================= */
+
+[data-theme="dark"] .sidebar {
+  background: #10192e !important;
+  color: #f1f5f9 !important;
+  border-right: 1px solid #22314e !important;
+}
+
+[data-theme="dark"] .sidebar .brand,
+[data-theme="dark"] .sidebar .brand > span {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .sidebar .workspace-identity {
+  background: #131d33 !important;
+  border-color: #22314e !important;
+}
+
+[data-theme="dark"] .sidebar .workspace-identity b {
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .sidebar .workspace-identity small,
+[data-theme="dark"] .sidebar .nav-label {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .sidebar .nav-item {
+  color: #aab7ca !important;
+  background: transparent;
+}
+
+[data-theme="dark"] .sidebar .nav-item:hover:not(.active) {
+  background: #18243e !important;
+  color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] .sidebar .nav-item.active {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #60a5fa !important;
+}
+
+/* =========================================
+   COLLAPSE BUTTON RIGHT PADDING
+========================================= */
+
+/* Expanded sidebar */
+.app-shell:not(.sidebar-collapsed) .sidebar .sidebar-collapse-toggle {
+  right: 14px !important;
+  border-radius: 9px !important;
+}
+
+/* Collapsed sidebar - keep button centered */
+.app-shell.sidebar-collapsed .sidebar .sidebar-collapse-toggle {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+}
+
+/* =========================================
+   DEALER PROFILE UI IMPROVEMENTS
+========================================= */
+
+/* Header action buttons */
+.page-header .dealer-profile-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: auto;
+}
+
+.page-header .dealer-profile-actions .button,
+.page-header .dealer-profile-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  min-width: 125px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Dealer profile card */
+.dealer-profile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+.dealer-profile-head .profile-card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.dealer-profile-head .profile-card h2 {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.dealer-profile-head .profile-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.dealer-role-row {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.dealer-profile-head .link-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Mobile responsive */
+@media (max-width: 767px) {
+  .page-header .dealer-profile-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .page-header .dealer-profile-actions .button,
+  .page-header .dealer-profile-actions .btn {
+    width: 100%;
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .dealer-profile-head {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .dealer-profile-head .link-btn {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 380px) {
+  .page-header .dealer-profile-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   PREMIUM SIDEBAR COLLAPSE BUTTON
+========================================= */
+
+.sidebar .sidebar-collapse-toggle {
+  position: absolute !important;
+  top: auto !important;
+  bottom: 32px !important;
+  right: 14px !important;
+  left: auto !important;
+  transform: none !important;
+
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px !important;
+  min-height: 42px !important;
+
+  display: grid !important;
+  place-items: center !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: var(--panel) !important;
+  color: var(--muted) !important;
+
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+
+  box-shadow:
+    0 3px 8px rgba(15, 23, 42, 0.08),
+    0 1px 2px rgba(15, 23, 42, 0.04) !important;
+
+  cursor: pointer !important;
+  outline: none !important;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease !important;
+
+  z-index: 1000 !important;
+}
+
+/* Icon */
+.sidebar .sidebar-collapse-toggle svg {
+  width: 19px !important;
+  height: 19px !important;
+  stroke-width: 2 !important;
+  transition: transform 0.2s ease !important;
+}
+
+/* Hover */
+.sidebar .sidebar-collapse-toggle:hover {
+  background: var(--blue-soft) !important;
+  color: var(--blue) !important;
+  border-color: var(--blue) !important;
+
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.16) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Click */
+.sidebar .sidebar-collapse-toggle:active {
+  transform: scale(0.95) !important;
+}
+
+/* Keyboard focus */
+.sidebar .sidebar-collapse-toggle:focus-visible {
+  outline: 3px solid var(--blue-soft) !important;
+  outline-offset: 3px !important;
+}
+
+/* Collapsed sidebar */
+.app-shell.sidebar-collapsed .sidebar .sidebar-collapse-toggle {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+}
+
+.app-shell.sidebar-collapsed .sidebar .sidebar-collapse-toggle:hover {
+  transform: translateX(-50%) translateY(-2px) !important;
+}
+
+.app-shell.sidebar-collapsed .sidebar .sidebar-collapse-toggle:active {
+  transform: translateX(-50%) scale(0.95) !important;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .sidebar .sidebar-collapse-toggle {
+    bottom: 24px !important;
+    right: 12px !important;
+  }
+}
+
+/* =========================================
+   COLLAPSED SIDEBAR - PREMIUM TOGGLE BUTTON
+========================================= */
+
+.app-shell.sidebar-collapsed .sidebar .sidebar-collapse-toggle {
+  position: absolute !important;
+  top: auto !important;
+  bottom: 32px !important;
+
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: var(--panel) !important;
+  color: var(--muted) !important;
+
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.10) !important;
+
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  z-index: 1000 !important;
+}
+
+.app-shell.sidebar-collapsed .sidebar .sidebar-collapse-toggle svg {
+  width: 19px !important;
+  height: 19px !important;
+  stroke-width: 2 !important;
+}
+
+.app-shell.sidebar-collapsed .sidebar .sidebar-collapse-toggle:hover {
+  background: var(--blue-soft) !important;
+  color: var(--blue) !important;
+  border-color: var(--blue) !important;
+  box-shadow: 0 5px 14px rgba(59, 130, 246, 0.16) !important;
+  transform: translateX(-50%) translateY(-2px) !important;
+}
+
+.app-shell.sidebar-collapsed .sidebar .sidebar-collapse-toggle:active {
+  transform: translateX(-50%) scale(0.95) !important;
+}
+
+.app-shell.sidebar-collapsed .sidebar .sidebar-collapse-toggle:focus-visible {
+  outline: 3px solid var(--blue-soft) !important;
+  outline-offset: 3px !important;
+}

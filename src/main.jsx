@@ -653,6 +653,7 @@ function Sidebar({ current, onNavigate, open, onClose, collapsed, onToggleCollap
   );
 }
 
+
 function Page({ current, onNavigate }) {
   if (current === "Dashboard") return <Dashboard onNavigate={onNavigate} />;
   if (current === "Deals" || current === "Transactions")
@@ -672,8 +673,64 @@ function Page({ current, onNavigate }) {
   if (current === "Bookkeeping") return <Bookkeeping onNavigate={onNavigate} />;
   if (current === "Settings") return <SettingsPage onNavigate={onNavigate} />;
   if (current === "Profile") return <ProfilePage onNavigate={onNavigate} />;
-  return <Deals onNavigate={onNavigate} />;
+
+  if (
+    current === "Terms Of Service" ||
+    current === "Refund Policy" ||
+    current === "Privacy Policy" ||
+    current === "Legal"
+  ) {
+    return <PolicyPage current={current} onNavigate={onNavigate} />;
+  }
+
+  
+function PolicyPage({ current, onNavigate }) {
+  const descriptions = {
+    "Terms Of Service": "Terms and conditions for using Diamond Finance.",
+    "Refund Policy": "Information about refunds and payment-related conditions.",
+    "Privacy Policy": "Information about data collection, usage and privacy.",
+    "Legal": "Legal information and platform-related notices.",
+  };
+
+  return (
+    <>
+      <PageHeader
+        title={current}
+        description={descriptions[current]}
+        backTo="/settings"
+        backLabel="Back to Settings"
+        onNavigate={onNavigate}
+      />
+
+      <section className="panel">
+        <div style={{ padding: "24px" }}>
+          <h2>{current}</h2>
+          <p style={{ color: "var(--muted)", marginTop: "12px" }}>
+            {descriptions[current]}
+          </p>
+          <p style={{ marginTop: "20px", lineHeight: "1.7" }}>
+            Policy content will be published here.
+          </p>
+        </div>
+      </section>
+    </>
+  );
 }
+
+
+  return (
+    <div className="panel">
+      <div className="panel-head">
+        <h2>Page not found</h2>
+      </div>
+      <p>This page does not exist.</p>
+      <button className="button" onClick={() => onNavigate("/settings")}>
+        Back to Settings
+      </button>
+    </div>
+  );
+}
+
 
 function PageHeader({
   eyebrow,
@@ -3951,7 +4008,7 @@ function DealerProfile({ onNavigate }) {
         eyebrow="Dealers"
         title={dealer.name}
         action={
-          <div className="header-actions">
+          <div className="dealer-profile-actions">
             <Button secondary onClick={() => setEditModal(true)} icon={Pencil}>
               Edit dealer
             </Button>
@@ -3986,7 +4043,11 @@ function DealerProfile({ onNavigate }) {
             </small>
             <div style={{ display: "flex", gap: "8px", alignItems: "center", marginTop: "6px" }}>
               <span className="dealer-role-tag">{dealerTypeLabel(dealer.type)}</span>
-              <Status>{dealer.status}</Status>
+              <div className="dealer-role-row">
+  <span className="dealer-role-tag">
+    {dealerTypeLabel(dealer.type)}
+  </span>
+</div>
             </div>
           </div>
         </div>
@@ -5180,41 +5241,129 @@ function SettingsPage({ onNavigate }) {
           </div>
         </section>
 
-        <section className="settings-section">
-          <div className="settings-section-head"><h2>Payment &amp; Subscription</h2><p>Your platform access and billing information.</p></div>
-          <div className="subscription-grid">
-            <div className="subscription-item"><span>Current billing cycle</span><strong>Not configured</strong></div>
-            <div className="subscription-item"><span>Payment status</span><strong className="subscription-pending">Not available</strong></div>
-            <div className="subscription-item"><span>Access start date</span><strong>—</strong></div>
-            <div className="subscription-item"><span>Access end date</span><strong>—</strong></div>
-          </div>
-          <p className="settings-help">Billing cycle, payment status and access dates will appear here when subscription billing is connected.</p>
-        </section>
+        
+<section className="settings-section">
+  <div className="settings-section-head">
+    <h2>Payment &amp; Subscription</h2>
+    <p>Your platform access and billing information.</p>
+  </div>
 
-        <section className="settings-section">
-          <div className="settings-section-head"><h2>Policies &amp; legal</h2><p>Review the platform policies.</p></div>
-          <div className="settings-link-grid">
-            <a href="/terms-of-service" className="settings-link-item"><span>Terms of Service</span><ArrowUpRight size={16} /></a>
-            <a href="/refund-policy" className="settings-link-item"><span>Refund Policy</span><ArrowUpRight size={16} /></a>
-            <a href="/privacy-policy" className="settings-link-item"><span>Privacy Policy</span><ArrowUpRight size={16} /></a>
-            <a href="/legal" className="settings-link-item"><span>Legal</span><ArrowUpRight size={16} /></a>
-          </div>
-        </section>
+  
+<div className="subscription-grid">
 
-        <section className="settings-section">
-          <div className="settings-section-head"><h2>Contact us</h2><p>Connect with the Diamond Finance team.</p></div>
-          <div className="settings-field-grid">
-            <label className="settings-field"><span>Support email</span><input name="contactEmail" type="email" value={settings.contactEmail || ""} onChange={setField} placeholder="Enter support email" /></label>
-            <label className="settings-field"><span>Support phone</span><input name="contactNumber" type="tel" value={settings.contactNumber || ""} onChange={setField} placeholder="Enter support phone" /></label>
-            <label className="settings-field full-width-field"><span>Instagram profile URL</span><input name="instagram" type="url" value={settings.instagram || ""} onChange={setField} placeholder="https://instagram.com/yourbusiness" /></label>
-          </div>
-          <div className="settings-contact-actions">
-            <a href={settings.contactEmail ? `mailto:${settings.contactEmail}` : "mailto:"} className="button secondary">Email</a>
-            <a href={settings.contactNumber ? `tel:${settings.contactNumber.replace(/\s/g, "")}` : "tel:"} className="button secondary">Call</a>
-            <a href={settings.contactNumber ? `https://wa.me/${settings.contactNumber.replace(/\D/g, "")}` : "https://wa.me/"} target="_blank" rel="noopener noreferrer" className="button secondary">WhatsApp</a>
-            <a href={settings.instagram || "https://instagram.com/"} target="_blank" rel="noopener noreferrer" className="button secondary">Instagram</a>
-          </div>
-        </section>
+  <div className="subscription-item">
+    <span>Current billing cycle</span>
+    <strong>{settings.billingCycle || "Yearly"}</strong>
+  </div>
+
+  <div className="subscription-item">
+    <span>Payment status</span>
+    <strong>{settings.paymentStatus || "Paid"}</strong>
+  </div>
+
+  <div className="subscription-item">
+    <span>Access start date</span>
+    <strong>
+      {settings.accessStartDate
+        ? settings.accessStartDate.split("-").reverse().join("-")
+        : "15-12-2026"}
+    </strong>
+  </div>
+
+  <div className="subscription-item">
+    <span>Access end date</span>
+    <strong>
+      {settings.accessEndDate
+        ? settings.accessEndDate.split("-").reverse().join("-")
+        : "15-12-2027"}
+    </strong>
+  </div>
+
+</div>
+</section>
+
+
+<section className="settings-section">
+  <div className="settings-section-head">
+    <h2>Policies &amp; legal</h2>
+    <p>Review the platform policies.</p>
+  </div>
+
+  <div className="settings-link-grid">
+
+    <a
+      href="/terms-of-service"
+      className="settings-link-item"
+    >
+      <span>Terms of Service</span>
+      <ArrowUpRight size={16} />
+    </a>
+
+    <a
+      href="/refund-policy"
+      className="settings-link-item"
+    >
+      <span>Refund Policy</span>
+      <ArrowUpRight size={16} />
+    </a>
+
+    <a
+      href="/privacy-policy"
+      className="settings-link-item"
+    >
+      <span>Privacy Policy</span>
+      <ArrowUpRight size={16} />
+    </a>
+
+    <a
+      href="/legal"
+      className="settings-link-item"
+    >
+      <span>Legal</span>
+      <ArrowUpRight size={16} />
+    </a>
+
+  </div>
+</section>
+
+        
+<section className="settings-section">
+  <div className="settings-section-head">
+    <h2>Contact us</h2>
+    <p>Connect with the Diamond Finance team.</p>
+  </div>
+
+  <div className="contact-action-grid">
+
+    <a
+      href="mailto:talk@vibysolution.com"
+      className="contact-action-card"
+    >
+      <span>Support email</span>
+      <strong>talk@vibysolution.com</strong>
+    </a>
+
+    <a
+      href="tel:9512722011"
+      className="contact-action-card"
+    >
+      <span>Support phone</span>
+      <strong>9512722011</strong>
+    </a>
+
+    <a
+      href="https://www.instagram.com/"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="contact-action-card full-width-field"
+    >
+      <span>Instagram profile</span>
+      <strong>https://www.instagram.com/</strong>
+    </a>
+
+  </div>
+</section>
+
       </div>
     </>
   );
